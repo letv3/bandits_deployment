@@ -8,4 +8,5 @@ dependencies = [
     "numpy>=2.0",
     "pandas>=3.0.1",
     "tqdm>=4.0",
+    "matplotlib>=3.10.8",
 ]
