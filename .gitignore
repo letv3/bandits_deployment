@@ -5,8 +5,5 @@ __pycache__/
 dist/
 build/
 
-# Simulation outputs
-simulation_results.json
-metrics_per_step.csv
-vw_training.log
+# Root-level simulation outputs (moved to docs/)
 /tmp/

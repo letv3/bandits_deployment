@@ -371,6 +371,23 @@ Selects actions proportionally to `exp(score / λ)`. Lower `λ` concentrates pro
 - **ε-greedy** converges fastest in the final phase, reaching the highest late-run CTR.
 - **Softmax** (λ=0.5) underperforms — the temperature over-concentrates on noisy early estimates before enough signal is collected.
 
+### Softmax λ Sweep
+
+![Softmax lambda comparison](docs/softmax_lambda_comparison.png)
+
+| Strategy | Overall CTR | Last-500 CTR | Cum Regret | Total Reward |
+|---|---|---|---|---|
+| **Cover (size=5)** | **26.2%** | 24.6% | **1154** | **1897** |
+| ε-greedy (ε=0.15) | 25.8% | **31.0%** | 1186 | 1862 |
+| Softmax **λ=5.0** | 24.7% | 23.4% | 1259 | 1791 |
+| Softmax λ=0.5 | 24.2% | 21.1% | 1306 | 1745 |
+| Softmax λ=1.0 | 23.4% | 26.5% | 1337 | 1695 |
+| Softmax λ=10.0 | 22.1% | 18.0% | 1448 | 1597 |
+
+- **λ=5.0 is the sweet spot** — best CTR and regret among all softmax variants.
+- Too low (λ=0.5) over-exploits noisy early estimates; too high (λ=10.0) explores so uniformly it barely learns.
+- Even the best softmax (λ=5.0) trails Cover and ε-greedy, suggesting IPS-weighted updates interact better with discrete epsilon/cover exploration than with temperature scaling.
+
 ---
 
 ## Quick Start
