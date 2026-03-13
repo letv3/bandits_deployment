@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+
+# Simulation outputs
+simulation_results.json
+metrics_per_step.csv
+vw_training.log
+/tmp/

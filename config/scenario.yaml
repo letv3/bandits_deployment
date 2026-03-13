@@ -1,0 +1,90 @@
+simulation:
+  seed: 42
+  num_users: 500
+  sessions_per_user: 10
+  session_length:
+    distribution: poisson    # "poisson" | "uniform"
+    mean: 6
+    min: 2
+    max: 15
+
+user_segments:
+  tech_shoppers:
+    weight: 0.30
+    device_probs: { mobile: 0.45, desktop: 0.50, tablet: 0.05 }
+    location_probs: { urban: 0.70, suburban: 0.25, rural: 0.05 }
+    purchase_propensity: 0.25
+  bargain_hunters:
+    weight: 0.40
+    device_probs: { mobile: 0.60, desktop: 0.35, tablet: 0.05 }
+    location_probs: { urban: 0.50, suburban: 0.40, rural: 0.10 }
+    purchase_propensity: 0.15
+  casual_browsers:
+    weight: 0.30
+    device_probs: { mobile: 0.55, desktop: 0.35, tablet: 0.10 }
+    location_probs: { urban: 0.45, suburban: 0.40, rural: 0.15 }
+    purchase_propensity: 0.05
+
+product_catalog:
+  categories:
+    - { name: electronics, items_per_category: 50, avg_price: 250.0, price_std: 150.0 }
+    - { name: clothing,    items_per_category: 80, avg_price:  45.0, price_std:  30.0 }
+    - { name: home,        items_per_category: 60, avg_price:  80.0, price_std:  50.0 }
+    - { name: books,       items_per_category: 100, avg_price: 18.0, price_std:  10.0 }
+    - { name: sports,      items_per_category: 70, avg_price:  60.0, price_std:  40.0 }
+
+actions:
+  - { id: recommend_electronics, category: electronics }
+  - { id: recommend_clothing,    category: clothing }
+  - { id: recommend_home,        category: home }
+  - { id: recommend_books,       category: books }
+  - { id: recommend_sports,      category: sports }
+
+reward_model:
+  affinity_matrix:
+    tech_shoppers:
+      recommend_electronics: 0.65
+      recommend_clothing: 0.10
+      recommend_home: 0.15
+      recommend_books: 0.20
+      recommend_sports: 0.12
+    bargain_hunters:
+      recommend_electronics: 0.20
+      recommend_clothing: 0.40
+      recommend_home: 0.35
+      recommend_books: 0.30
+      recommend_sports: 0.25
+    casual_browsers:
+      recommend_electronics: 0.10
+      recommend_clothing: 0.18
+      recommend_home: 0.12
+      recommend_books: 0.22
+      recommend_sports: 0.08
+  noise_std: 0.02
+
+bandit:
+  num_actions: 5
+  exploration:
+    strategy: epsilon_greedy   # "epsilon_greedy" | "softmax" | "cover"
+    epsilon: 0.15
+    lambda: 0.5
+    cover_size: 5
+  learning_rate: 0.1
+  power_t: 0.5
+  loss_function: logistic
+
+session:
+  transitions:
+    home:     { category: 0.65, exit: 0.35 }
+    category: { product: 0.60, home: 0.15, exit: 0.25 }
+    product:  { cart: 0.25, category: 0.40, home: 0.10, exit: 0.25 }
+    cart:     { purchase: 0.45, product: 0.30, exit: 0.25 }
+    purchase: { exit: 1.0 }
+    exit:     { exit: 1.0 }
+  decision_states: [category, product]
+
+output:
+  results_file: simulation_results.json
+  log_vw_data: true
+  vw_log_file: vw_training.log
+  metrics_csv: metrics_per_step.csv
