@@ -1,0 +1,43 @@
+{
+  "config_summary": {
+    "num_users": 500,
+    "sessions_per_user": 10,
+    "seed": 42,
+    "strategy": "softmax"
+  },
+  "summary": {
+    "total_steps": 7225,
+    "total_reward": 1791,
+    "overall_ctr": 0.247889,
+    "cumulative_regret": 1258.67,
+    "average_regret_per_step": 0.17421,
+    "per_action_stats": {
+      "recommend_electronics": {
+        "count": 1746,
+        "total_reward": 591,
+        "ctr": 0.3384879725085911
+      },
+      "recommend_clothing": {
+        "count": 1038,
+        "total_reward": 260,
+        "ctr": 0.2504816955684008
+      },
+      "recommend_home": {
+        "count": 1400,
+        "total_reward": 299,
+        "ctr": 0.21357142857142858
+      },
+      "recommend_books": {
+        "count": 1808,
+        "total_reward": 438,
+        "ctr": 0.24225663716814158
+      },
+      "recommend_sports": {
+        "count": 1233,
+        "total_reward": 203,
+        "ctr": 0.16463909164639093
+      }
+    },
+    "oracle_total_reward": 3051.37
+  }
+}
